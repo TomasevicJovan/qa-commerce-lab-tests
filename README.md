@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/TomasevicJovan/qa-commerce-lab-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/TomasevicJovan/qa-commerce-lab-tests/actions/workflows/tests.yml)
 [![Report](https://img.shields.io/badge/report-GitHub%20Pages-2ea44f)](https://tomasevicjovan.github.io/qa-commerce-lab-tests/)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TomasevicJovan_qa-commerce-lab-tests&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests)
 
 Test automation with **Playwright and TypeScript** for [qa-commerce-lab](https://github.com/TomasevicJovan/qa-commerce-lab), a web shop called FORMA that was built to be tested. The shop has a header with search and an All categories menu, Black Friday deals, free shipping, a wishlist, a bag, a checkout page with saved and new cards, an order page that follows the payment, and help pages. Behind it run six small services, and orders are processed in the background through Apache Kafka.
 
@@ -162,6 +163,8 @@ CI always starts from fresh data.
 4. prints the shop's logs if anything failed;
 5. uploads the HTML report and publishes it to [GitHub Pages](https://tomasevicjovan.github.io/qa-commerce-lab-tests/), also when tests fail.
 
+[SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests) checks the code of every pull request and of `main` (automatic analysis, no CI step). A pull request shows its quality gate as a check, and findings are fixed before merging.
+
 **One-time setup for the shop trigger.** The shop's workflow (`trigger-tests.yml`) starts this suite with a `repository_dispatch` event. It needs a fine-grained personal access token with access to this repository and **Contents: Read and write**, saved in the shop repository as the Actions secret `TESTS_REPO_TOKEN`. Without the secret, the trigger fails with a message pointing here.
 
 ## Limitations
@@ -172,4 +175,4 @@ CI always starts from fresh data.
 
 ## Tech stack
 
-Playwright · TypeScript · Ajv (OpenAPI validation) · GitHub Actions · GitHub Pages · Docker Compose · Apache Kafka (in the shop)
+Playwright · TypeScript · Ajv (OpenAPI validation) · GitHub Actions · GitHub Pages · SonarQube Cloud · Docker Compose · Apache Kafka (in the shop)
